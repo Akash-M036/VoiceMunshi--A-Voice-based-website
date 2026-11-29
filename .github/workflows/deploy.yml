@@ -30,6 +30,18 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Smoke test Compose startup without .env
+        run: |
+          trap 'docker compose down --remove-orphans' EXIT
+          docker compose up -d
+          for attempt in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
