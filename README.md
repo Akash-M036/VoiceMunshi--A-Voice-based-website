@@ -43,6 +43,7 @@ After the first push, enable Pages in the repository settings:
 1. Open **Settings → Pages**.
 2. Set **Build and deployment → Source** to **GitHub Actions**.
 3. Check the **Actions** tab for the deployment to finish.
+4. If a run failed before Pages was enabled, open **Actions → Deploy to GitHub Pages → Run workflow** and run it on `main`.
 
 The public URL for the supplied repository will be
 `https://akash-m036.github.io/VoiceMunshi--A-Voice-based-website/`. Keep the
